@@ -8,7 +8,8 @@ const store = {
   // customQuestions: [题目对象]（页面里自己加的题，只存本地）
   // api: {baseUrl, model, key}（用户自己填的 LLM 设置，只存本地）
   // overrides: {qid:{explain, options:{A:"...",...}}}（AI 给内置题补的讲解，只存本地）
-  state: { answers: {}, cards: {}, customQuestions: [], api: { baseUrl: '', model: '', key: '' }, overrides: {} },
+  // uiCategory: 当前选中的分类入口 id（分类之间题库隔离）
+  state: { answers: {}, cards: {}, customQuestions: [], api: { baseUrl: '', model: '', key: '' }, overrides: {}, uiCategory: 'cet' },
   load() {
     try {
       const raw = localStorage.getItem(STORE_KEY);
@@ -21,14 +22,16 @@ const store = {
             customQuestions: Array.isArray(p.customQuestions) ? p.customQuestions : [],
             api: (p.api && typeof p.api === 'object') ? { baseUrl: p.api.baseUrl || '', model: p.api.model || '', key: p.api.key || '' } : { baseUrl: '', model: '', key: '' },
             overrides: p.overrides || {},
+            uiCategory: p.uiCategory || 'cet',
           };
         }
       }
-    } catch (e) { this.state = { answers: {}, cards: {}, customQuestions: [], api: { baseUrl: '', model: '', key: '' }, overrides: {} }; } // 损坏则兜底重置，不白屏
+    } catch (e) { this.state = { answers: {}, cards: {}, customQuestions: [], api: { baseUrl: '', model: '', key: '' }, overrides: {}, uiCategory: 'cet' }; } // 损坏则兜底重置，不白屏
   },
   save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(this.state)); } catch (e) {} },
-  reset() { this.state = { answers: {}, cards: {}, customQuestions: [], api: { baseUrl: '', model: '', key: '' }, overrides: {} }; this.save(); },
+  reset() { this.state = { answers: {}, cards: {}, customQuestions: [], api: { baseUrl: '', model: '', key: '' }, overrides: {}, uiCategory: 'cet' }; this.save(); },
   resetProgress() { this.state.answers = {}; this.state.cards = {}; this.save(); }, // 只清空答题记录与复习卡，保留自己加的题和 API 设置
+  setCategory(id) { this.state.uiCategory = id; this.save(); },
   answer(qid, chosen, correct) {
     this.state.answers[qid] = { chosen, correct, ts: Date.now() };
     if (!correct && !this.state.cards[qid]) this.state.cards[qid] = { stage: 0, due: todayStr() };
