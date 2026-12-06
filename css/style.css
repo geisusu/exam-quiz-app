@@ -11,3 +11,4 @@ button.primary{background:#5B8DEF;color:#fff;border:none;padding:8px 16px;border
 .hint{color:#666;font-size:14px}.empty{color:#999;padding:20px;text-align:center}
 table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px 10px;text-align:left;font-size:14px}
 .grade{display:flex;gap:8px;margin-top:8px}.grade button{padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer}
+.form label{display:block;margin:10px 0;font-size:14px}.form input,.form textarea,.form select{width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;font-size:14px;margin-top:4px;box-sizing:border-box}.form button{margin:6px 6px 0 0;padding:8px 16px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer}.status{color:#2f5fd0;font-size:14px;min-height:20px}.card-actions{display:flex;gap:8px;margin-top:8px}.card-actions button{padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer}
