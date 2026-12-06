@@ -1,6 +1,6 @@
 # 参与记录（Participation Record）
 
-项目：exam-quiz-app（刷题系统 · 军队文职 + CET-4 备考演示版）
+项目：exam-quiz-app（刷题系统 · 军队文职 + CET-6 演示版）
 日期：2026-12-06
 
 ## 参与方
